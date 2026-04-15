@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FAF6EF;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+  --primary: #085358;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F0EEEA;
+  --secondary-foreground: #1A1A1A;
+  --muted: #5F5E5A;
+  --muted-foreground: #5F5E5A;
+  --accent: #0D7377;
+  --accent-foreground: #FFFFFF;
+  --destructive: #D85A30;
+  --destructive-foreground: #FFFFFF;
+  --border: #B4B2A9;
+  --input: #B4B2A9;
+  --ring: #0D7377;
+  --radius: 0.625rem;
+  
+  /* Custom colors for the balance scale */
+  --kind: #0F6E56;
+  --kind-light: #E1F5EE;
+  --kind-border: #9FE1CB;
+  --kind-chip: #085041;
+  --hurtful: #993C1D;
+  --hurtful-light: #FAECE7;
+  --hurtful-border: #F5C4B3;
+  --hurtful-chip: #712B13;
+  --tense-bg: #FFF0EC;
+  --balanced-bg: #F0FAF5;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-kind: var(--kind);
+  --color-kind-light: var(--kind-light);
+  --color-kind-border: var(--kind-border);
+  --color-kind-chip: var(--kind-chip);
+  --color-hurtful: var(--hurtful);
+  --color-hurtful-light: var(--hurtful-light);
+  --color-hurtful-border: var(--hurtful-border);
+  --color-hurtful-chip: var(--hurtful-chip);
+  --color-tense-bg: var(--tense-bg);
+  --color-balanced-bg: var(--balanced-bg);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations */
+@keyframes flash-good {
+  0% { background-color: #b7f5d8; }
+  100% { background-color: #FFFFFF; }
+}
+
+@keyframes flash-bad {
+  0%, 50% { background-color: #ffd0c7; transform: translateX(-5px); }
+  25%, 75% { transform: translateX(5px); }
+  100% { background-color: #FFFFFF; transform: translateX(0); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes bloom {
+  0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 0; }
+}
+
+.animate-flash-good {
+  animation: flash-good 0.5s ease;
+}
+
+.animate-flash-bad {
+  animation: flash-bad 0.5s ease;
+}
+
+.animate-confetti {
+  animation: confetti-fall linear forwards;
+}
+
+.animate-bloom {
+  animation: bloom 0.7s ease forwards;
+}
